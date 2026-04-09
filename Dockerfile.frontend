@@ -1,0 +1,18 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copy package.json from frontend directory correctly  
+COPY ./frontend/package*.json ./
+
+# Install dependencies with cache optimization   
+RUN npm install 
+
+# Copy all frontend source files (src, public, etc.)    
+COPY ./frontend/ .
+
+# Expose port 3001 to avoid conflicts 
+EXPOSE 3001  
+
+# Start React development server on correct port  
+CMD ["npm", "start"] 
